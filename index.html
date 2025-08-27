@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft 1.16.5 Mods - One Click Download</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            min-height: 100vh;
+            color: #e2e8f0;
+        }
+        
+        .minecraft-font {
+            font-family: 'Press Start 2P', cursive;
+        }
+        
+        .mod-card {
+            transition: all 0.3s ease;
+            border: 2px solid #4a5568;
+            background: linear-gradient(145deg, #2d3748 0%, #1a202c 100%);
+        }
+        
+        .mod-card:hover {
+            transform: translateY(-5px);
+            border-color: #4299e1;
+            box-shadow: 0 10px 25px rgba(66, 153, 225, 0.15);
+        }
+        
+        .download-btn {
+            background: linear-gradient(45deg, #4299e1, #3182ce);
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(45deg, #3182ce, #2b6cb0);
+            transform: scale(1.05);
+        }
+        
+        .download-all-btn {
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            animation: pulse 2s infinite;
+        }
+        
+        .download-all-btn:hover {
+            background: linear-gradient(45deg, #38a169, #2f855a);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .mod-image {
+            transition: transform 0.3s ease;
+        }
+        
+        .mod-image:hover {
+            transform: scale(1.1);
+        }
+        
+        .feature-badge {
+            background: linear-gradient(45deg, #ed8936, #dd6b20);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="bg-gray-900 border-b-4 border-green-600">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-cube text-2xl text-white"></i>
+                    </div>
+                    <h1 class="minecraft-font text-2xl text-green-400">MC MODS 1.16.5</h1>
+                </div>
+                <div class="text-sm text-gray-400">
+                    <span class="bg-green-800 px-3 py-1 rounded-full">FPS Boost Edition</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient py-16">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="minecraft-font text-3xl md:text-4xl text-white mb-6">
+                    <span class="text-green-300">ULTIMATE</span> FPS BOOST PACK
+                </h2>
+                <p class="text-xl text-gray-100 mb-8">
+                    One Click - All Mods Downloaded! Perfect for PojavLauncher
+                </p>
+                <div class="bg-white bg-opacity-10 p-6 rounded-2xl backdrop-blur-sm">
+                    <div class="flex flex-wrap justify-center gap-4 mb-6">
+                        <span class="bg-green-600 px-4 py-2 rounded-full text-sm font-semibold">+200% FPS</span>
+                        <span class="bg-blue-600 px-4 py-2 rounded-full text-sm font-semibold">Smooth Gameplay</span>
+                        <span class="bg-purple-600 px-4 py-2 rounded-full text-sm font-semibold">PVP Optimized</span>
+                    </div>
+                    <button id="downloadAllBtn" class="download-all-btn minecraft-font text-lg px-8 py-4 rounded-full text-white font-bold shadow-2xl">
+                        <i class="fas fa-bolt mr-2"></i>
+                        DOWNLOAD ALL MODS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mods Grid -->
+    <section class="py-16 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="minecraft-font text-2xl text-center text-green-400 mb-12">
+                INCLUDED MODS COLLECTION
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Sodium Mod -->
+                <div class="mod-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="minecraft-font text-lg text-blue-400">SODIUM</h3>
+                        <span class="feature-badge px-3 py-1 rounded-full text-xs font-bold text-white">FPS BOOST</span>
+                    </div>
+                    <div class="mod-image-container overflow-hidden rounded-lg mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ac133489-3c43-4121-a94c-8817a6812aa9.png" alt="Sodium mod interface showing dramatic FPS improvement with smooth rendering and optimized graphics" class="mod-image w-full h-48 object-cover" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'w-full h-48 bg-blue-900 flex items-center justify-center\'><i class=\'fas fa-bolt text-4xl text-blue-400\'></i></div>'">
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">
+                        Extreme rendering optimization mod that dramatically improves FPS and reduces lag. Essential for smooth gameplay.
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-green-400 text-sm font-semibold">v1.16.5-2.1</span>
+                        <button class="download-btn px-4 py-2 rounded-lg text-white text-sm font-semibold" data-mod="sodium">
+                            <i class="fas fa-download mr-1"></i> Get Mod
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PVP Enhancement Mod -->
+                <div class="mod-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="minecraft-font text-lg text-red-400">PVP PRO</h3>
+                        <span class="bg-red-600 px-3 py-1 rounded-full text-xs font-bold text-white">COMBAT</span>
+                    </div>
+                    <div class="mod-image-container overflow-hidden rounded-lg mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/86f61d50-5d7b-4087-b1ec-1fa73af629a1.png" alt="Minecraft PVP combat scene with enhanced hit registration, particle effects, and optimized attack animations" class="mod-image w-full h-48 object-cover" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'w-full h-48 bg-red-900 flex items-center justify-center\'><i class=\'fas fa-fist-raised text-4xl text-red-400\'></i></div>'">
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">
+                        Professional PVP enhancement with improved hit registration, attack indicators, and combat optimization.
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-green-400 text-sm font-semibold">v1.16.5-3.2</span>
+                        <button class="download-btn px-4 py-2 rounded-lg text-white text-sm font-semibold" data-mod="pvp">
+                            <i class="fas fa-download mr-1"></i> Get Mod
+                        </button>
+                    </div>
+                </div>
+
+                <!-- OptiFine Mod -->
+                <div class="mod-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="minecraft-font text-lg text-yellow-400">OPTIFINE</h3>
+                        <span class="bg-yellow-600 px-3 py-1 rounded-full text-xs font-bold text-white">HD</span>
+                    </div>
+                    <div class="mod-image-container overflow-hidden rounded-lg mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9929df93-73e6-4fdd-88de-428a825197aa.png" alt="OptiFine HD texture showcase with detailed shaders, dynamic lighting, and enhanced visual effects" class="mod-image w-full h-48 object-cover" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'w-full h-48 bg-yellow-900 flex items-center justify-center\'><i class=\'fas fa-eye text-4xl text-yellow-400\'></i></div>'">
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">
+                        HD textures and shaders support with FPS optimization. Perfect for better graphics without performance loss.
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-green-400 text-sm font-semibold">v1.16.5_HD_U</span>
+                        <button class="download-btn px-4 py-2 rounded-lg text-white text-sm font-semibold" data-mod="optifine">
+                            <i class="fas fa-download mr-1"></i> Get Mod
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Performance Plus -->
+                <div class="mod-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="minecraft-font text-lg text-purple-400">PERF+</h3>
+                        <span class="bg-purple-600 px-3 py-1 rounded-full text-xs font-bold text-white">OPTIMIZE</span>
+                    </div>
+                    <div class="mod-image-container overflow-hidden rounded-lg mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/95907067-be68-429d-a426-20962773c5ce.png" alt="Performance optimization dashboard showing CPU and GPU usage reduction with detailed statistics" class="mod-image w-full h-48 object-cover" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'w-full h-48 bg-purple-900 flex items-center justify-center\'><i class=\'fas fa-tachometer-alt text-4xl text-purple-400\'></i></div>'">
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">
+                        Additional performance enhancements and memory optimization for the ultimate gaming experience.
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-green-400 text-sm font-semibold">v1.16.5-1.8</span>
+                        <button class="download-btn px-4 py-2 rounded-lg text-white text-sm font-semibold" data-mod="performance">
+                            <i class="fas fa-download mr-1"></i> Get Mod
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PojavLauncher Optimized -->
+                <div class="mod-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="minecraft-font text-lg text-green-400">POJAV OPTIMIZED</h3>
+                        <span class="bg-green-600 px-3 py-1 rounded-full text-xs font-bold text-white">MOBILE</span>
+                    </div>
+                    <div class="mod-image-container overflow-hidden rounded-lg mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c550143a-d2fb-4e05-9747-146b5f0ca311.png" alt="PojavLauncher mobile interface optimization with touch controls and mobile-friendly mod integration" class="mod-image w-full h-48 object-cover" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'w-full h-48 bg-green-900 flex items-center justify-center\'><i class=\'fas fa-mobile-alt text-4xl text-green-400\'></i></div>'">
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">
+                        Specifically optimized for PojavLauncher with mobile compatibility and touch control enhancements.
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-green-400 text-sm font-semibold">v1.16.5-PL</span>
+                        <button class="download-btn px-4 py-2 rounded-lg text-white text-sm font-semibold" data-mod="pojav">
+                            <i class="fas fa-download mr-1"></i> Get Mod
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Utility Pack -->
+                <div class="mod-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="minecraft-font text-lg text-cyan-400">UTILITY PACK</h3>
+                        <span class="bg-cyan-600 px-3 py-1 rounded-full text-xs font-bold text-white">TOOLS</span>
+                    </div>
+                    <div class="mod-image-container overflow-hidden rounded-lg mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/28c011e3-010a-4ea0-8904-7c7684394711.png" alt="Minecraft utility tools collection including mini-maps, inventory management, and quality of life improvements" class="mod-image w-full h-48 object-cover" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'w-full h-48 bg-cyan-900 flex items-center justify-center\'><i class=\'fas fa-tools text-4xl text-cyan-400\'></i></div>'">
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">
+                        Essential utilities including mini-map, inventory management, and quality of life improvements.
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-green-400 text-sm font-semibold">v1.16.5-2.4</span>
+                        <button class="download-btn px-4 py-2 rounded-lg text-white text-sm font-semibold" data-mod="utility">
+                            <i class="fas fa-download mr-1"></i> Get Mod
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 border-t-2 border-green-700 py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400 text-sm">
+                © 2024 Minecraft Mods Collection | Designed for PojavLauncher 1.16.5
+            </p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <span class="text-green-500 text-sm">✔ FPS Boost</span>
+                <span class="text-blue-500 text-sm">✔ PVP Enhanced</span>
+                <span class="text-purple-500 text-sm">✔ Mobile Optimized</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mod download URLs (placeholder - replace with actual mod download links)
+        const modUrls = {
+            sodium: "https://example.com/sodium-mod-1.16.5.jar",
+            pvp: "https://example.com/pvp-mod-1.16.5.jar",
+            optifine: "https://example.com/optifine-1.16.5.jar",
+            performance: "https://example.com/performance-mod-1.16.5.jar",
+            pojav: "https://example.com/pojav-optimized-1.16.5.jar",
+            utility: "https://example.com/utility-pack-1.16.5.jar"
+        };
+
+        // Function to download a single mod
+        function downloadMod(modName) {
+            const url = modUrls[modName];
+            if (url) {
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `${modName}-1.16.5.jar`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                // Show success notification
+                showNotification(`${modName.toUpperCase()} downloaded successfully!`);
+            }
+        }
+
+        // Function to download all mods
+        function downloadAllMods() {
+            const downloadAllBtn = document.getElementById('downloadAllBtn');
+            const originalText = downloadAllBtn.innerHTML;
+            
+            // Show loading state
+            downloadAllBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> DOWNLOADING...';
+            downloadAllBtn.disabled = true;
+            
+            let downloadedCount = 0;
+            const totalMods = Object.keys(modUrls).length;
+            
+            // Download each mod with a small delay between downloads
+            Object.keys(modUrls).forEach((modName, index) => {
+                setTimeout(() => {
+                    downloadMod(modName);
+                    downloadedCount++;
+                    
+                    // Update progress
+                    if (downloadedCount === totalMods) {
+                        // All downloads completed
+                        setTimeout(() => {
+                            downloadAllBtn.innerHTML = originalText;
+                            downloadAllBtn.disabled = false;
+                            showNotification('All mods downloaded successfully! 🎉', 'success');
+                        }, 500);
+                    }
+                }, index * 800); // Stagger downloads
+            });
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-2xl z-50 transform transition-all duration-300 ${
+                type === 'success' ? 'bg-green-600 text-white' : 'bg-blue-600 text-white'
+            }`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'} mr-2"></i>
+                    ${message}
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Download all button
+            document.getElementById('downloadAllBtn').addEventListener('click', downloadAllMods);
+            
+            // Individual mod buttons
+            document.querySelectorAll('[data-mod]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const modName = this.getAttribute('data-mod');
+                    downloadMod(modName);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
